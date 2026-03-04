@@ -1,0 +1,43 @@
+{% extends "news/base.html" %}
+{% block title %}Все новости — QazNews{% endblock %}
+{% block content %}
+<div class="page-hero"><h1>Все новости</h1><p>{{ posts|length }} материалов</p></div>
+<section>
+  <div class="container">
+    {% if posts %}
+    <div class="news-grid">
+      {% for post in posts %}
+      <a href="{% url 'read_news' post.id %}" class="card">
+        <img src="{{ post.image }}" alt="{{ post.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ post.category.color }}20;color:{{ post.category.color }}">{{ post.category.name }}</span>
+          <div class="card-title">{{ post.title }}</div>
+          <div class="card-excerpt">{{ post.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ post.created_at|date:"d.m.Y" }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}<div class="empty-state"><div class="icon">📰</div><h3>Нет новостей</h3></div>{% endif %}
+  </div>
+</section>
+{% if ads %}
+<section>
+  <div class="container">
+    <div class="section-title">Реклама</div>
+    <div class="ads-grid">
+      {% for ad in ads %}
+      <a href="{{ ad.link }}" class="ad-card" target="_blank">
+        <img src="{{ ad.image }}" alt="{{ ad.title }}" loading="lazy">
+        <div class="ad-overlay"><div class="ad-title">{{ ad.title }}</div></div>
+        <span class="ad-badge">Реклама</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

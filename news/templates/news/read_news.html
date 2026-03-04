@@ -1,0 +1,43 @@
+{% extends "news/base.html" %}
+{% block title %}{{ post.title }} — QazNews{% endblock %}
+{% block content %}
+<img src="{{ post.image }}" alt="{{ post.title }}" class="post-hero">
+<div class="post-content-wrap">
+  <div class="breadcrumb">
+    <a href="{% url 'index' %}">Главная</a><span>/</span>
+    <a href="{% url 'news_by_category' post.category.slug %}">{{ post.category.name }}</a><span>/</span>
+    <span>{{ post.title|truncatechars:40 }}</span>
+  </div>
+  <div class="post-meta">
+    <span class="badge" style="background:{{ post.category.color }}25;color:{{ post.category.color }}">{{ post.category.name }}</span>
+    <span>{{ post.created_at|date:"d.m.Y" }}</span>
+  </div>
+  <h1 class="post-title">{{ post.title }}</h1>
+  <div class="post-body">
+    {% for para in post.content.split:'.' %}{% if para.strip %}<p>{{ para.strip }}.</p>{% endif %}{% endfor %}
+  </div>
+</div>
+{% if related_posts %}
+<section style="background:var(--dark2);margin-top:40px">
+  <div class="container">
+    <div class="section-title" style="padding-top:40px">Похожие новости</div>
+    <div class="news-grid" style="padding-bottom:40px">
+      {% for rpost in related_posts %}
+      <a href="{% url 'read_news' rpost.id %}" class="card">
+        <img src="{{ rpost.image }}" alt="{{ rpost.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ rpost.category.color }}20;color:{{ rpost.category.color }}">{{ rpost.category.name }}</span>
+          <div class="card-title">{{ rpost.title }}</div>
+          <div class="card-excerpt">{{ rpost.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ rpost.created_at|date:"d.m.Y" }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

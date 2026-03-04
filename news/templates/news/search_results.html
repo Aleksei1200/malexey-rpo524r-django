@@ -1,0 +1,52 @@
+{% extends "news/base.html" %}
+{% block title %}Результаты поиска — QazNews{% endblock %}
+{% block content %}
+<div class="page-hero">
+  <h1>Результаты поиска</h1>
+  {% if query %}<p>По запросу «<strong style="color:var(--gold)">{{ query }}</strong>» найдено: {{ posts|length }} материалов</p>{% endif %}
+</div>
+<section>
+  <div class="container">
+    <div style="margin-bottom:24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <form action="{% url 'search_results' %}" method="get" style="flex:1;min-width:280px;max-width:500px">
+        <div class="search-input-group" style="border-width:1px">
+          <input type="text" name="q" value="{{ query }}" placeholder="Поиск..." style="padding:11px 16px;font-size:15px">
+          <button type="submit" style="padding:11px 20px;font-size:14px">Найти</button>
+        </div>
+      </form>
+      <a href="{% url 'all_news' %}" style="color:rgba(255,255,255,0.4);font-size:13px">← Все новости</a>
+    </div>
+    {% if posts %}
+    <div class="news-grid">
+      {% for post in posts %}
+      <a href="{% url 'read_news' post.id %}" class="card">
+        <img src="{{ post.image }}" alt="{{ post.title }}" class="card-img" loading="lazy">
+        <div class="card-body">
+          <span class="card-cat" style="background:{{ post.category.color }}20;color:{{ post.category.color }}">{{ post.category.name }}</span>
+          <div class="card-title">{{ post.title }}</div>
+          <div class="card-excerpt">{{ post.excerpt }}</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-date">{{ post.created_at|date:"d.m.Y" }}</span>
+          <span class="read-more">Читать →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="icon">😔</div>
+      <h3>Ничего не найдено</h3>
+      <p>По запросу «{{ query }}» материалов не обнаружено.</p>
+      <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="{% url 'all_news' %}" style="padding:10px 24px;background:var(--red);color:#fff;border-radius:4px;font-weight:700;font-size:14px">Все новости</a>
+        <a href="{% url 'search' %}" style="padding:10px 24px;background:var(--dark3);color:#fff;border-radius:4px;font-weight:700;font-size:14px;border:1px solid var(--border)">Новый поиск</a>
+      </div>
+    </div>
+    {% if query %}
+    <script>window.addEventListener('load',function(){alert('По запросу "{{ query }}" ничего не найдено. Попробуйте изменить запрос.');});</script>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
